@@ -1,0 +1,127 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade {
+  animation: fade 0.7s ease;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+html,
+body,
+* {
+  cursor: auto !important;
+}
+
+@keyframes pageFade {
+
+  from {
+
+    opacity: 0;
+    transform: translateY(18px);
+
+  }
+
+  to {
+
+    opacity: 1;
+    transform: translateY(0);
+
+  }
+
+}
+
+.page-fade {
+
+  animation: pageFade 1.2s ease forwards;
+
+}
+
+.sidequest-track {
+
+  display: flex;
+  width: max-content;
+
+  animation: sidequestloop 18s linear infinite;
+
+}
+
+.sidequest-track:hover {
+
+  animation-play-state: paused;
+
+}
+
+@keyframes sidequestloop {
+
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+
+}
+.footer-track {
+  display: flex;
+  width: max-content;
+  animation: footerMarquee 18s linear infinite;
+}
+
+@keyframes footerMarquee {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+.talk-track {
+  display: flex;
+  width: max-content;
+  animation: talkMarquee 28s linear infinite;
+  will-change: transform;
+}
+
+@keyframes talkMarquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+main {
+  overflow-x: hidden;
+}
