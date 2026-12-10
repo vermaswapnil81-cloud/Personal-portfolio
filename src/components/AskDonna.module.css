@@ -63,3 +63,34 @@
   .header { padding-block: 8px; }
   .footer { padding-block: 6px; }
 }
+
+/* Feedback and motion are decorative; the underlying conversation stays accessible. */
+.panel {
+  transform-origin: bottom right;
+  animation: donna-open 180ms cubic-bezier(.2,.75,.3,1) both;
+}
+@keyframes donna-open {
+  from { opacity: 0; transform: translateY(6px) scale(.985); }
+  to { opacity: 1; transform: none; }
+}
+.feedWrap { flex: 1 1 0; min-height: 42px; position: relative; display: flex; flex-direction: column; }
+.feed { scrollbar-width: thin; scrollbar-color: #cad0e8 transparent; }
+.turn > .assistant {
+  animation: donna-reply 160ms ease-out both;
+}
+@keyframes donna-reply {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: none; }
+}
+.starters { flex-wrap: nowrap; overflow-x: auto; padding: 3px; margin-inline: -3px; scrollbar-width: thin; }
+.starters button { flex: 0 0 auto; }
+.typing { display: inline-flex; padding: 8px 12px; margin: 10px 0 0; background: #f1f2fb; border-radius: 13px; }
+.typing > span[aria-hidden] { display: flex; align-items: center; gap: 4px; min-height: 10px; }
+.typing i { background: #626c9a; width: 5px; height: 5px; border-radius: 50%; animation: donna-dot 950ms ease-in-out infinite; }
+.typing i:nth-child(2) { animation-delay: 120ms; }
+.typing i:nth-child(3) { animation-delay: 240ms; }
+@keyframes donna-dot { 0%, 70%, 100% { opacity: .45; transform: none; } 35% { opacity: 1; transform: translateY(-2px); } }
+.latest { position: absolute; z-index: 1; display: flex; align-items: center; gap: 5px; bottom: 7px; left: 50%; transform: translateX(-50%); padding: 5px 10px; font-size: 11px; border: 1px solid #c9cce5; color: #1b2ad0; background: #fff; border-radius: 20px; box-shadow: 0 3px 12px #171c581a; cursor: pointer; white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) {
+  .panel, .turn > .assistant, .typing i { animation: none; }
+}
