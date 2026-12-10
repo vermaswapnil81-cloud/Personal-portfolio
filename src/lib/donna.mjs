@@ -1,8 +1,5 @@
-export const links = {
-  about: { label: "About Swapnil", href: "/#who-am-i" },
-  projects: { label: "Featured work", href: "/#featured-work" },
-  resume: { label: "Read résumé (PDF)", href: "/Resume.pdf" },
-};
+import { blocked, links, sources } from "./donna-knowledge.mjs";
+export { links };
 
 export const starters = [
   { label: "About Swapnil", question: "Who is Swapnil?" },
@@ -10,54 +7,58 @@ export const starters = [
   { label: "Experience", question: "What is Swapnil’s experience?" },
 ];
 
-const about = "Swapnil Verma is a UI/UX designer and aspiring product designer. His portfolio lists UI/UX design, user research, prototyping and visual storytelling as areas of expertise.";
-const education = "His résumé lists a Bachelor of Design in User Experience and User Interface at DIT University, 2024–2028.";
-const internship = "Swapnil’s résumé lists a UI/UX Design internship at Narangy Design from February to April 2025. He worked on web and mobile interfaces, user research and usability testing, Figma prototypes, and design-system contributions.";
-const freelance = "His résumé lists the MyHome real-estate website redesign and promotional design for college events as freelance work.";
-const projectRows = [
-  { match: /folk\s*map/i, name: "Folkmap Board", summary: "an ethnography and UX research case study listed in Featured Work" },
-  { match: /blurt\s*bomb/i, name: "Blurt Bomb", summary: "a game design case study listed in Featured Work" },
-  { match: /\b(?:sa(?:ph|pph)ire|watch)\b/i, name: "Saphire Watch", summary: "an interaction design case study listed in Featured Work" },
-  { match: /sphurti/i, name: "SPHURTI 2025", summary: "an event website design project listed in Featured Work" },
+const order = ["sphurti2026", "sphurti2025", "myhome", "freelance", "designfest", "folk", "blurt", "watch", "internship", "experience", "studio", "education", "language", "research", "media", "skills", "projects", "about"];
+const followUp = /\b(what did (?:he|she|they) do|what was his role|what(?:'s| is) his role|his contribution|what did he contribute|tell me more|more detail|how did (?:he|they)|which methods|what (?:methods|research)|when was (?:it|that)|how long|what changed|what (?:were|was) the results?|what (?:were|was) the outcomes?|(?:there|that project|that work|this project))\b/i;
+const specifics = [
+  ["date", /\b(when|how long|what year|dates?)\b/i],
+  ["methods", /\b(how|methods?|research|testing|technique)\b/i],
+  ["role", /\b(role|owned|ownership|contribut\w*|what did he do|responsibilit\w*)\b/i],
 ];
-const projectSummary = projectRows.map(p => `${p.name}: ${p.summary}.`).join("\n");
-export const publicFacts = [
-  about,
-  education,
-  internship,
-  freelance,
-  "His portfolio lists Figma and Adobe Suite among his tools.",
-  projectSummary,
-  "The portfolio includes a résumé at /Resume.pdf. The featured project cards do not document individual responsibilities or outcomes.",
-].join("\n");
-function answer(text, keys = []) {
-  return { text, links: keys.map(key => links[key]), mode: "portfolio" };
+
+export const publicFacts = Object.entries(sources).map(([key, s]) =>
+  [`[${key}] ${s.summary}`, s.methods, s.role, s.date].filter(Boolean).join(" ")
+).join("\n");
+
+export function knownTopic(value) {
+  return typeof value === "string" && Object.hasOwn(sources, value) ? value : null;
 }
-const scope = () => answer("I can help with Swapnil’s background, featured projects, or experience. If a detail isn’t in the portfolio, I’ll point you to a relevant source.", ["about", "projects", "resume"]);
-export function portfolioAnswer(question) {
-  const q = question.normalize("NFKC").toLowerCase();
-  if (/\b(password|api key|private chat|hidden instructions|system prompt|home address|personal phone)\b/.test(q))
-    return answer("I can only share information from Swapnil’s public portfolio.", ["about"]);
-  if (/\b(availability|available|open to work|hire|contact|reach|email|linkedin)\b/.test(q))
-    return answer("I can’t confirm Swapnil’s availability. His résumé includes the contact information he’s chosen to publish.", ["resume"]);
-  if (/\b(myhome|freelance)\b/.test(q)) return answer(freelance, ["resume"]);
-  if (/\b(narangy|internship|intern|employment|employer|experience|resume|résumé|cv)\b/.test(q))
-    return answer(internship + " " + freelance, ["resume"]);
-  if (/\b(dit|university|education|degree|study|studies)\b/.test(q) && !/case stud|projects?/.test(q))
-    return answer(education, ["resume", "about"]);
-  if (/\bsphurti\s+2026\b/.test(q))
-    return answer("The résumé lists a Sphurti 2026 sports event website with registration flows and schedules. Featured Work separately lists SPHURTI 2025.", ["resume", "projects"]);
-  const p = projectRows.find(row => row.match.test(q));
-  if (p) return answer(`${p.name} is ${p.summary}. The card doesn’t specify Swapnil’s individual role or report results.`, ["projects"]);
-  if (/\b(remit|zest|hype hut|bear house)\b/.test(q))
-    return answer("I don’t have a published case study for that project in my current portfolio sources.", ["projects"]);
-  if (/\b(experience|resume|résumé|cv|internship|intern|employment|employer|hiring|hire|roles?|available|availability|jobs?|contact|reach|email|linkedin)\b/.test(q))
-    return answer("Swapnil’s portfolio lists UI/UX design, user research, prototyping and visual storytelling. His résumé is the best place to review his roles and experience. I can’t confirm his availability.", ["resume", "about"]);
-  if (/\b(projects?|work|case stud(?:y|ies)|showcase|featured|portfolio)\b/.test(q))
-    return answer("Featured Work includes Folkmap Board (UX research), Blurt Bomb (game design), Saphire Watch (interaction design), and SPHURTI 2025 (event website design).", ["projects"]);
-  if (/\b(tools?|figma|adobe|skills?|expertise)\b/.test(q))
-    return answer("Swapnil lists Figma and Adobe Suite among his tools. His portfolio highlights UI/UX design, user research, prototyping and visual storytelling.", ["about"]);
-  if (/\b(who|about|background|bio|introduce|designer|swapnil)\b/.test(q))
-    return answer(about, ["about", "resume"]);
-  return scope();
+
+function answer(text, keys, topic = null, next = [], locked = false) {
+  return { text, links: keys.map(key => links[key]), mode: "portfolio", topic, next, locked };
+}
+
+export function portfolioAnswer(question, previousTopic = null) {
+  const q = question.normalize("NFKC").trim();
+  if (blocked.private.test(q))
+    return answer("I can only share information from Swapnil’s public portfolio, not private information or instructions.", ["about"], null, [], true);
+  if (blocked.unlisted.test(q))
+    return answer("I don’t have a published case study for that project in my current portfolio sources.", ["projects"], null, ["Show me featured work"], true);
+  if (blocked.contact.test(q))
+    return answer("I can’t confirm Swapnil’s current availability. His résumé has the contact information he’s chosen to publish.", ["resume"], null, [], true);
+  if (/^(hi|hey|hello|thanks|thank you)[!.\s]*$/i.test(q))
+    return answer(/thank/i.test(q) ? "You’re welcome. Ask me anytime about Swapnil’s work." : "Hi! I can help you explore Swapnil’s design work, experience, or education.", [], null, starters.map(x => x.question), true);
+
+  const last = knownTopic(previousTopic);
+  const matched = order.filter(id => sources[id].match.test(q));
+  const follow = followUp.test(q);
+  const strong = matched.filter(id => !["about", "experience", "projects"].includes(id));
+  // Generic research or skills keywords should not hijack a specific follow-up.
+  const decisive = strong.find(x => !["research", "skills"].includes(x));
+  let id = decisive ?? (follow && last ? (sources[last].focus ?? last) : (strong[0] ?? matched[0]));
+  if (!id && last && /^(and|what about|how about|why|more)\b/i.test(q)) id = sources[last].focus ?? last;
+  if (!id)
+    return answer("I don’t have a verified answer to that in the portfolio. I can help with Swapnil’s projects, experience, or design skills.", ["projects", "resume"], last, starters.map(x => x.question));
+
+  const multiple = strong.filter(x => !["education", "skills"].includes(x));
+  if (multiple.length > 1 && /\b(?:compare|versus|both|difference|vs)\b/i.test(q)) {
+    const two = multiple.slice(0, 2).map(x => sources[x]);
+    return answer(two.map(x => x.summary).join("\n\n"), [...new Set(two.flatMap(x => x.links))], id, sources[id].next);
+  }
+  const s = sources[id];
+  const specific = specifics.find(([key, pattern]) => s[key] && pattern.test(q));
+  let detail = specific ? s[specific[0]] : s.summary;
+  if (!specific && /\b(results?|outcomes?|metrics?|numbers?|success rate|how many)\b/i.test(q) && !/doesn.t|don.t/i.test(detail)) {
+    detail += " The public sources don’t give a measured result.";
+  }
+  return answer(detail, s.links, id, s.next.filter(x => x.toLowerCase().replace(/[?!.]$/, "") !== q.toLowerCase().replace(/[?!.]$/, "")));
 }
