@@ -38,3 +38,16 @@ OPENAI_API_KEY=your_server_key
 In live mode, each question is sent to OpenAI with the curated public portfolio facts and `store: false`. Live calls are not required or enabled by this patch. Before public rollout, disclose that questions go to OpenAI, set a project budget/usage alerts and a shared host-level rate limit for `POST /api/donna`. The included per-instance limit is a backstop, not a distributed quota. When live AI is turned off, out of quota, or unavailable, Donna uses the built-in answers. Test a known question and an out-of-scope question before publishing.
 
 [OpenAI Responses API reference](https://developers.openai.com/api/reference/resources/responses/methods/create).
+
+
+## Donna v2
+
+The chat suggests related questions and remembers the most recent recognized topic until you clear or reload it. It doesn't transmit the chat transcript: the request contains the current question and, if known, a validated topic key. The widget supports keyboard controls, reduced motion, a clear button, and a return-to-latest control.
+
+To add more portfolio knowledge, edit `src/lib/donna-knowledge.mjs`. For each project, add its public title, aliases, summary, documented role or methods, and a public source. Don't put private notes, participant details, unsupported metrics, or unpublished project drafts here. Built-in answers and optional live AI read from the same records.
+
+Quick checks:
+- Choose **Experience**, then ask “What did he do there?” and “How long was it?”
+- Ask “Compare Blurt Bomb vs Saphire Watch.”
+- Ask about a project that isn't in the public portfolio to check the fallback.
+- Use **Clear conversation** and verify that no prior topic carries over.
