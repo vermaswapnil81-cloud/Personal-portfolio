@@ -404,31 +404,9 @@ return (
 
 </div>
 
-{/* SEARCH SECTION */}
+{/* SCROLL CUE */}
 
-<section className="absolute left-1/2 top-[560px] -translate-x-1/2 flex flex-col items-center z-10">
-
-  {/* SEARCH PILL */}
-  <div className="w-[440px] h-[52px] rounded-full bg-[#FDF8F1] border border-[#E6DED3] shadow-[0_4px_12px_rgba(0,0,0,0.08)] flex items-center px-[26px] gap-[14px]">
-
-    {/* ICON */}
-    <div className="text-[#2332FF] text-[18px]">
-
-      ✦
-
-    </div>
-
-    {/* TEXT */}
-    <p className="text-[14px] tracking-[-0.3px] text-black font-[500]">
-
- 
-
-
-
-
-    </p>
-
-  </div>
+<section className="absolute left-1/2 top-[612px] -translate-x-1/2 flex flex-col items-center z-10">
 
   {/* SCROLL TEXT */}
   <p className="mt-[42px] text-[14px] tracking-[-0.3px] text-black font-[500]">
@@ -1311,4 +1289,3 @@ return (
 
   );
 }
-
