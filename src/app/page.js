@@ -1,6 +1,6 @@
 "use client";
 
-import myselfImage from "./myself.jpeg";
+import myselfImage from "./Myself.jpeg";
 import StaggerTestimonials from "../components/StaggerTestimonials";
 import { useEffect, useState, useRef } from "react";
 import { motion } from "framer-motion";
@@ -456,7 +456,7 @@ return (
 
 
 {/* FEATURED WORK SECTION */}
-<section
+<section id="featured-work"
 
   ref={featuredRef}
 
