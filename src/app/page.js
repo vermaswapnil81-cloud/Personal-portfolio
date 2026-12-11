@@ -147,10 +147,10 @@ return (
     <main className="bg-[#FFF8EE] min-h-[5100px] relative z-0 animate-fade">
       {/* NAVBAR */}
 
-      <nav className="relative w-full h-[52px]">
+      <nav className="relative mx-auto h-[52px] w-full max-w-[1536px]">
 
         {/* LEFT LOGO */}
-        <div className="absolute left-[10px] top-[22px]">
+        <div className="absolute left-4 top-[22px] min-[900px]:left-[10px]">
 
           <p className="text-[13px] font-[600] tracking-[-0.25px] text-black leading-none">
             SWAPNIL VERMA.
@@ -159,39 +159,39 @@ return (
         </div>
 
         {/* CENTER NAV */}
-        <div className="absolute left-1/2 -translate-x-1/2 top-[22px] flex items-center">
+        <div className="absolute left-1/2 top-[22px] flex -translate-x-1/2 items-center">
 
-          <p className="text-[13px] text-[#2332FF] leading-none">
+          <p className="hidden text-[13px] text-[#2332FF] leading-none min-[560px]:block">
             Home
           </p>
 
-          <p className="text-[13px] text-[#B9B9B9] leading-none ml-[44px]">
+          <p className="ml-[44px] hidden text-[13px] text-[#B9B9B9] leading-none min-[560px]:block">
             About
           </p>
 
           <a
           href="#who-am-i"
-          className="ml-[44px] text-[13px] leading-none text-[#B9B9B9] transition-colors duration-300 hover:text-[#2332FF]"
+          className="text-[13px] leading-none text-[#B9B9B9] transition-colors duration-300 hover:text-[#2332FF] min-[560px]:ml-[44px]"
           >
           About
           </a>
 
-          <p className="text-[13px] text-[#B9B9B9] leading-none ml-[44px]">
+          <p className="ml-[44px] hidden text-[13px] text-[#B9B9B9] leading-none min-[560px]:block">
             Side Quest
           </p>
 
         </div>
 
         {/* RIGHT SIDE */}
-        <div className="absolute right-[288px] top-[22px] flex items-center">
+        <div className="absolute right-[288px] top-[22px] hidden items-center min-[1024px]:flex">
 
           <p className="text-[12px] text-[#B9B9B9] leading-none">
                {mounted ? time : ""}
           </p>
         </div>
-        <div className="absolute right-[28px] top-[22px] flex items-center">
+        <div className="absolute right-4 top-[22px] flex items-center min-[900px]:right-[28px]">
 
-          <p className="text-[13px] text-[#2332FF] font-[500] leading-none ml-[92px]">
+          <p className="text-[13px] text-[#2332FF] font-[500] leading-none">
             LETS WORK
           </p>
 
@@ -204,16 +204,16 @@ return (
       
 {/* LEFT HERO SECTION */}
 
-<section className="relative">
+<section aria-label="Introduction" className="absolute inset-x-0 top-[53px] z-[1] mx-auto grid w-full max-w-[1536px] grid-cols-2 items-start gap-x-4 gap-y-5 px-4 pt-8 min-[560px]:px-8 min-[900px]:block min-[900px]:min-h-[807px] min-[900px]:px-0 min-[900px]:pt-0">
 
   {/* INTRO TEXT */}
-  <div className="absolute left-[10px] top-[92px]">
+  <div className="order-1 col-span-2 min-[900px]:absolute min-[900px]:left-[10px] min-[900px]:top-[92px]">
 
-    <h1 className="text-[62px] leading-[58px] tracking-[-4px] text-black font-[500]">
+    <h1 className="text-[clamp(42px,4.1vw,62px)] leading-[0.96] tracking-[-0.065em] text-black font-[500]">
       Hello!
     </h1>
 
-    <h1 className="text-[62px] leading-[58px] tracking-[-4px] text-black font-[500] mt-[6px]">
+    <h1 className="text-[clamp(42px,4.1vw,62px)] leading-[0.96] tracking-[-0.065em] text-black font-[500] mt-[6px]">
 
       I’m{" "}
 
@@ -227,10 +227,10 @@ return (
 
 {/* CENTER HERO SECTION */}
 
-<section className="absolute left-[446px] top-[90px] w-[668px]">
+<section className="order-2 col-span-2 w-full max-w-[668px] min-[900px]:absolute min-[900px]:left-[29%] min-[900px]:top-[90px] min-[900px]:w-[43%]">
 
   {/* INTRO TEXT */}
-  <h2 className="text-[34px] leading-[48px] tracking-[-1.8px] font-[500]">
+  <h2 className="text-[clamp(22px,2.25vw,34px)] leading-[1.4] tracking-[-0.053em] font-[500]">
 
     <span className="text-[#2332FF]">
       UI/UX and Aspiring product designer
@@ -247,7 +247,7 @@ return (
   href="/Resume.pdf"
   target="_blank"
   rel="noopener noreferrer"
-  className="group relative mt-[42px] inline-flex h-[38px] w-[106px] items-center justify-between"
+  className="group relative mt-4 inline-flex min-[900px]:mt-[42px] h-[38px] w-[106px] items-center justify-between"
 >
   <span className="absolute inset-0 translate-x-[7px] translate-y-[7px] bg-[#2332FF] opacity-0 transition-all duration-500 ease-out group-hover:translate-x-[4px] group-hover:translate-y-[4px] group-hover:opacity-100" />
 
@@ -261,10 +261,10 @@ return (
 
 {/* RIGHT HERO SECTION */}
 
-<section className="absolute right-[72px] top-[92px] w-[320px]">
+<section className="order-3 col-span-2 grid grid-cols-[auto_minmax(0,1fr)] items-start gap-x-4 gap-y-2 min-[900px]:absolute min-[900px]:right-[28px] min-[900px]:top-[92px] min-[900px]:block min-[900px]:w-[24%] min-[900px]:max-w-[364px]">
 
   {/* AVAILABILITY */}
-  <div className="flex items-center gap-[10px]">
+  <div className="col-span-2 flex items-center gap-[10px]">
 
     <div className="w-[8px] h-[8px] rounded-full bg-[#32D74B]" />
 
@@ -275,11 +275,11 @@ return (
   </div>
 
   {/* IMAGE */}
-  <div className="mt-[22px] ml-[148px] w-[220px] h-[260px] overflow-hidden flex flex-col items-end">
+  <div className="h-[120px] w-[102px] overflow-hidden min-[900px]:mt-[22px] min-[900px]:ml-auto min-[900px]:h-auto min-[900px]:w-full min-[900px]:max-w-[220px] min-[900px]:aspect-[11/13]">
 
     <img
       src={myselfImage.src}
-      alt="myself"
+      alt="Swapnil Verma"
       className="w-full h-full object-cover"
     />
 
@@ -287,7 +287,7 @@ return (
 
 
 {/* BLUE TEXT */}
-<div className="mt-[18px] mr-[-44px] flex flex-col items-end">
+<div className="flex flex-col min-[900px]:mt-[18px] min-[900px]:items-end">
 
   <p className="text-[17px] leading-[28px] tracking-[-0.6px] text-[#2332FF] font-[500]">
 
@@ -311,7 +311,7 @@ return (
 </section>
 
   {/* CONTACT */}
-  <div className="absolute right-56 top-[622px]">
+  <div className="order-6 min-w-0 wrap-anywhere min-[900px]:absolute min-[900px]:right-[12%] min-[900px]:top-[622px]">
 
     <p className="text-[14px] leading-[24px] tracking-[-0.3px] text-black font-[500]">
 
@@ -328,19 +328,15 @@ return (
   </div>
 
   {/* COPYRIGHT */}
-  <p className="absolute right-8 top-[650px] text-[14px] text-black font-[500]">
+  <p className="order-8 justify-self-end text-[14px] text-black font-[500] min-[900px]:absolute min-[900px]:right-8 min-[900px]:top-[650px]">
 
     © 2026
 
   </p>
 
-</section>
-
-
-  
 {/* SOCIAL ICONS */}
 
-<div className="absolute left-[10px] top-[344px] flex flex-col gap-[20px]">
+<div className="order-4 col-span-2 flex items-center gap-[20px] min-[900px]:absolute min-[900px]:left-[10px] min-[900px]:top-[291px] min-[900px]:flex-col">
 
   {/* BEHANCE */}
   <p className="text-[18px] font-[400] tracking-[-1px] text-black ransition-colors duration-340 hover:text-[#2332FF] cursor-pointer leading-none">
@@ -372,7 +368,7 @@ return (
 
 {/* BOTTOM LABELS */}
 
-<div className="absolute left-[10px] top-[590px] w-[255px]">
+<div className="order-5 min-w-0 min-[900px]:absolute min-[900px]:left-[10px] min-[900px]:top-[537px] min-[900px]:w-[255px]">
 
   {/* ROW 1 */}
   <div className="pb-[12px] border-b border-[#CFC7BC]">
@@ -406,10 +402,10 @@ return (
 
 {/* SCROLL CUE */}
 
-<section className="absolute left-1/2 top-[612px] -translate-x-1/2 flex flex-col items-center z-10">
+<section className="order-7 flex flex-col items-start min-[900px]:absolute min-[900px]:left-1/2 min-[900px]:top-[601px] min-[900px]:-translate-x-1/2 min-[900px]:items-center">
 
   {/* SCROLL TEXT */}
-  <p className="mt-[42px] text-[14px] tracking-[-0.3px] text-black font-[500]">
+  <p className="text-[14px] tracking-[-0.3px] text-black font-[500]">
 
     Scroll to Explore
 
@@ -425,9 +421,16 @@ return (
 </section>
 
 
+<div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 hidden opacity-[0.38] min-[900px]:block">
+  <div className="absolute inset-y-0 left-[27.35%] w-px bg-[#D8D2C8]" />
+  <div className="absolute inset-y-0 right-[27.35%] w-px bg-[#D8D2C8]" />
+</div>
+
+</section>
+
 {/* SOFT WEBSITE COLUMN GUIDES */}
 
-<div className="pointer-events-none absolute inset-0 z-0 opacity-[0.38]">
+<div className="pointer-events-none absolute inset-x-0 bottom-0 top-[860px] z-0 opacity-[0.38]">
   <div className="absolute bottom-0 left-[420px] top-0 w-px bg-[#D8D2C8]" />
   <div className="absolute bottom-0 right-[420px] top-0 w-px bg-[#D8D2C8]" />
 </div>
