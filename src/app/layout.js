@@ -1,6 +1,5 @@
 import localFont from "next/font/local";
 import "./globals.css";
-import AskDonna from "../components/AskDonna";
 
 const satoshi = localFont({
   src: [
@@ -31,10 +30,7 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
-      <body className={satoshi.className}>
-        {children}
-        <AskDonna />
-      </body>
+      <body className={satoshi.className}>{children}</body>
     </html>
   );
 }

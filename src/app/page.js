@@ -10,7 +10,7 @@ import { ArrowUpRight } from "@phosphor-icons/react/dist/csr/ArrowUpRight";
 import { ArrowDown } from "@phosphor-icons/react/dist/csr/ArrowDown";
 import { Play } from "@phosphor-icons/react/dist/csr/Play";
 import { X } from "@phosphor-icons/react/dist/csr/X";
-import myself from "./Myself.jpeg";
+import AskDonna from "../components/AskDonna";
 import portrait from "./footer-portrait.png";
 import Testimonials from "../components/StaggerTestimonials";
 
@@ -46,7 +46,11 @@ const films = [
 const socials = [
   ["Behance", "https://www.behance.net/swapnil1105", BehanceLogo],
   ["LinkedIn", "https://www.linkedin.com/in/swapnil-verma11/", LinkedinLogo],
-  ["Instagram", "https://www.instagram.com/swapnilmaybe?cnvx=eXA0MzZ2azU2dGl0", InstagramLogo],
+  [
+    "Instagram",
+    "https://www.instagram.com/swapnilmaybe?cnvx=eXA0MzZ2azU2dGl0",
+    InstagramLogo,
+  ],
   ["WhatsApp", "https://wa.me/918799937225?s=t", WhatsappLogo],
 ];
 
@@ -80,9 +84,10 @@ function Bookend({ end = false }) {
       {!end && (
         <div className="intro">
           <p>
-            <span>UI/UX designer and aspiring product designer</span> creating
-            story-driven experiences across interfaces, motion and digital
-            media.
+            <span>UI/UX and Aspiring product designer</span> creating
+            story-driven experiences across interfaces, motion,{" "}
+            <br className="wide-break" />
+            and digital media.
           </p>
           <a
             className="resume"
@@ -100,7 +105,7 @@ function Bookend({ end = false }) {
           Available for work
         </p>
         <Image
-          src={end ? portrait : myself}
+          src={portrait}
           alt={end ? "Swapnil with dogs by the roadside" : "Swapnil Verma"}
           width={320}
           height={330}
@@ -115,6 +120,7 @@ function Bookend({ end = false }) {
           2026
         </span>
       </div>
+      {!end && <AskDonna />}
       <div className="socials">
         {socials.map(([name, url, Icon]) => (
           <a
@@ -166,7 +172,7 @@ function Bookend({ end = false }) {
         </div>
       ) : (
         <a className="explore" href="#featured-work">
-          Scroll to explore <ArrowDown size={22} />
+          Scroll to Explore <ArrowDown size={22} />
         </a>
       )}
       <div className="details">
@@ -182,11 +188,16 @@ function Bookend({ end = false }) {
 }
 
 function Work() {
+  const overview = useRef(null);
   return (
     <section id="featured-work" className="section">
       <h2>
-        Featured Work <span>(3)</span>
+        Featured Work<span>[3]</span>
       </h2>
+      <p className="work-note">
+        A glimpse into the UX solutions I’ve designed — research-driven,
+        user-focused, and purposeful.
+      </p>
       <div className="projects">
         {projects.map(([name, type, description, url], i) => (
           <a key={name} href={url} target="_blank" rel="noreferrer">
@@ -219,10 +230,34 @@ function Work() {
               <ArrowUpRight />
             </h3>
             <span>{type}</span>
-            <p>{description}</p>
+            <p className="sr-only">{description}</p>
           </a>
         ))}
       </div>
+      <button
+        className="view-projects"
+        onClick={() => overview.current.showModal()}
+      >
+        View Projects <span>⟶</span>
+      </button>
+      <dialog
+        className="overview"
+        ref={overview}
+        aria-label="Project summaries"
+      >
+        <button
+          aria-label="Close overview"
+          onClick={() => overview.current.close()}
+        >
+          <X size={20} />
+        </button>
+        {projects.map(([name, , description, url]) => (
+          <a key={name} href={url} target="_blank" rel="noreferrer">
+            <strong>{name} ↗</strong>
+            <p>{description}</p>
+          </a>
+        ))}
+      </dialog>
     </section>
   );
 }
@@ -233,7 +268,11 @@ function SideQuest() {
   const rail = useRef(null);
   function move(direction) {
     const el = rail.current;
-    el.scrollBy({ left: direction * (el.firstElementChild.offsetWidth + 22) });
+    el.scrollBy({
+      left:
+        direction *
+        (el.children[1].offsetLeft - el.firstElementChild.offsetLeft),
+    });
   }
   return (
     <section id="side-quest" className="section">
@@ -326,21 +365,33 @@ export default function Home() {
           </p>
           <blockquote>
             “Design is the art of noticing stories before others do.”
-            <br />— Swapnil Verma
+            <br />
+            <span>— Swapnil Verma</span>
           </blockquote>
           <h2>My Space</h2>
+          <p className="space-note">
+            Here’s a glimpse into my creative world,{" "}
+            <span>
+              where design, storytelling, and visuals come together to create
+              impactful experiences.
+            </span>
+          </p>
           <dl>
             {[
               [
                 "Expertise",
-                "UI/UX design · User research · Prototyping · Visual storytelling",
+                "UI/UX Design · User Research · Prototyping · Visual Storytelling",
               ],
               ["Tools", "Figma · Adobe Suite · Claude · Google Antigravity"],
               ["Interests", "Editing · Films · Brewing · Cinema"],
             ].map(([label, value]) => (
               <div key={label}>
                 <dt>{label}</dt>
-                <dd>{value}</dd>
+                <dd>
+                  {value.split(" · ").map((item) => (
+                    <div key={item}>{item}</div>
+                  ))}
+                </dd>
               </div>
             ))}
           </dl>

@@ -50,7 +50,16 @@ export default function Testimonials() {
         {testimonials.map(({ id, text, by }, i) => (
           <figure key={id} aria-hidden={index !== i}>
             <blockquote>“{text}”</blockquote>
-            <figcaption>{by}</figcaption>
+            <p className="quote-author">{by}</p>
+            {[1, 2].map((offset) => {
+              const next = testimonials[(i + offset) % testimonials.length];
+              return (
+                <div className="extra-quote" key={next.id}>
+                  <blockquote>“{next.text}”</blockquote>
+                  <p className="quote-author">{next.by}</p>
+                </div>
+              );
+            })}
           </figure>
         ))}
       </div>

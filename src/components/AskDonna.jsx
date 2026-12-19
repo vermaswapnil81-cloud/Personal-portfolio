@@ -23,16 +23,21 @@ export default function AskDonna() {
   const topic = useRef(null);
   const followScroll = useRef(true);
   const next = turns.at(-1)?.response?.next ?? [];
-  const shortcuts = turns.length && !pending && next.length
-    ? next.map(question => ({ label: question, question }))
-    : turns.length ? [] : starters;
+  const shortcuts =
+    turns.length && !pending && next.length
+      ? next.map((question) => ({ label: question, question }))
+      : turns.length
+        ? []
+        : starters;
 
   function goToLatest() {
     followScroll.current = true;
     setAwayFromEnd(false);
     feed.current?.scrollTo({
       top: feed.current.scrollHeight,
-      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        ? "auto"
+        : "smooth",
     });
   }
 
@@ -55,7 +60,8 @@ export default function AskDonna() {
   }, [open]);
 
   useEffect(() => {
-    if (followScroll.current && feed.current) feed.current.scrollTop = feed.current.scrollHeight;
+    if (followScroll.current && feed.current)
+      feed.current.scrollTop = feed.current.scrollHeight;
   }, [turns, pending, open]);
 
   function close() {
@@ -71,7 +77,7 @@ export default function AskDonna() {
     setAwayFromEnd(false);
     const previousTopic = topic.current;
     setQuestion("");
-    setTurns(previous => [...previous.slice(-39), { question: text }]);
+    setTurns((previous) => [...previous.slice(-39), { question: text }]);
     setPending(true);
     field.current?.focus({ preventScroll: true });
     let response = portfolioAnswer(text, previousTopic);
@@ -93,83 +99,189 @@ export default function AskDonna() {
       setPending(false);
     }
     topic.current = response.topic ?? (response.locked ? previousTopic : null);
-    setTurns(previous => [...previous.slice(0, -1), { question: text, response }]);
+    setTurns((previous) => [
+      ...previous.slice(0, -1),
+      { question: text, response },
+    ]);
   }
 
   return (
-    <aside className={s.shell} aria-label="Portfolio assistant"
-      onKeyDown={event => {
-        if (open && event.key === "Escape") { event.stopPropagation(); close(); }
-      }}>
+    <aside
+      className={s.shell}
+      aria-label="Portfolio assistant"
+      onKeyDown={(event) => {
+        if (open && event.key === "Escape") {
+          event.stopPropagation();
+          close();
+        }
+      }}
+    >
       {open && (
-        <section id="donna-panel" className={s.panel}
-          aria-labelledby="donna-title">
+        <section
+          id="donna-panel"
+          className={s.panel}
+          aria-labelledby="donna-title"
+        >
           <header className={s.header}>
-            <span className={s.avatar} aria-hidden="true"><ChatCircleDots size={23} weight="fill" /></span>
+            <span className={s.avatar} aria-hidden="true">
+              <ChatCircleDots size={23} weight="fill" />
+            </span>
             <div className={s.heading}>
               <h2 id="donna-title">Ask Donna</h2>
               <p>PORTFOLIO ASSISTANT</p>
             </div>
-            {turns.length > 0 && <button type="button" onClick={resetChat} disabled={pending}
-              className={s.close} aria-label="Clear conversation" title="Clear conversation">
-              <ArrowCounterClockwise size={18} />
-            </button>}
-            <button ref={closeButton} type="button" onClick={close} className={s.close} aria-label="Close Ask Donna">
+            {turns.length > 0 && (
+              <button
+                type="button"
+                onClick={resetChat}
+                disabled={pending}
+                className={s.close}
+                aria-label="Clear conversation"
+                title="Clear conversation"
+              >
+                <ArrowCounterClockwise size={18} />
+              </button>
+            )}
+            <button
+              ref={closeButton}
+              type="button"
+              onClick={close}
+              className={s.close}
+              aria-label="Close Ask Donna"
+            >
               <X size={20} />
             </button>
           </header>
           <div className={s.feedWrap}>
-          <div ref={feed} className={s.feed}
-            onScroll={event => {
-              const e = event.currentTarget;
-              const near = e.scrollHeight - e.clientHeight - e.scrollTop < 45;
-              followScroll.current = near;
-              setAwayFromEnd(!near);
-            }} role="log" aria-label="Conversation with Donna" aria-live="polite" aria-relevant="additions text" tabIndex={0}>
-            <div className={s.assistant}>
-              <p>Hi, I’m Donna. I can help you get to know Swapnil’s work, from his UX research to the interfaces he’s designed.</p>
-            </div>
-            {turns.map((turn, i) => (
-              <div key={i} className={s.turn}>
-                <div className={s.visitor}><span className={s.sr}>You: </span>{turn.question}</div>
-                {turn.response && <div className={s.assistant}>
-                  <p><span className={s.sr}>Donna: </span>{turn.response.text}</p>
-                  {!!turn.response.links?.length && <div className={s.links}>
-                    {turn.response.links.map(link => (
-                      <a key={link.href} href={link.href} onClick={() => {
-                        if (link.href.startsWith("/#")) setOpen(false);
-                      }}>{link.label} <span aria-hidden="true">↗</span></a>
-                    ))}
-                  </div>}
-                </div>}
+            <div
+              ref={feed}
+              className={s.feed}
+              onScroll={(event) => {
+                const e = event.currentTarget;
+                const near = e.scrollHeight - e.clientHeight - e.scrollTop < 45;
+                followScroll.current = near;
+                setAwayFromEnd(!near);
+              }}
+              role="log"
+              aria-label="Conversation with Donna"
+              aria-live="polite"
+              aria-relevant="additions text"
+              tabIndex={0}
+            >
+              <div className={s.assistant}>
+                <p>
+                  Hi, I’m Donna. I can help you get to know Swapnil’s work, from
+                  his UX research to the interfaces he’s designed.
+                </p>
               </div>
-            ))}
-            {pending && <p className={s.typing}><span className={s.sr}>Donna is replying.</span><span aria-hidden="true"><i /><i /><i /></span></p>}
-          </div>
-          {awayFromEnd && <button className={s.latest} type="button" onClick={goToLatest}>
-            <ArrowDown size={14} /> Latest reply
-          </button>}
+              {turns.map((turn, i) => (
+                <div key={i} className={s.turn}>
+                  <div className={s.visitor}>
+                    <span className={s.sr}>You: </span>
+                    {turn.question}
+                  </div>
+                  {turn.response && (
+                    <div className={s.assistant}>
+                      <p>
+                        <span className={s.sr}>Donna: </span>
+                        {turn.response.text}
+                      </p>
+                      {!!turn.response.links?.length && (
+                        <div className={s.links}>
+                          {turn.response.links.map((link) => (
+                            <a
+                              key={link.href}
+                              href={link.href}
+                              onClick={() => {
+                                if (link.href.startsWith("/#")) setOpen(false);
+                              }}
+                            >
+                              {link.label} <span aria-hidden="true">↗</span>
+                            </a>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  )}
+                </div>
+              ))}
+              {pending && (
+                <p className={s.typing}>
+                  <span className={s.sr}>Donna is replying.</span>
+                  <span aria-hidden="true">
+                    <i />
+                    <i />
+                    <i />
+                  </span>
+                </p>
+              )}
+            </div>
+            {awayFromEnd && (
+              <button className={s.latest} type="button" onClick={goToLatest}>
+                <ArrowDown size={14} /> Latest reply
+              </button>
+            )}
           </div>
           <div className={s.footer}>
-            {!!shortcuts.length && <div className={s.starters} aria-label="Suggested questions">
-              {shortcuts.map(({ label, question }) =>
-                <button key={label} type="button" disabled={pending} onClick={() => ask(question)}>{label}</button>
-              )}
-            </div>}
-            <form className={s.form} onSubmit={event => { event.preventDefault(); ask(question); }}>
-              <label htmlFor="donna-question" className={s.sr}>Ask about Swapnil</label>
-              <input ref={field} id="donna-question" placeholder="Ask about Swapnil…" autoComplete="off"
-                maxLength={400} value={question} onChange={e => setQuestion(e.target.value)} aria-describedby="donna-note" />
-              <button type="submit" disabled={pending || !question.trim()} aria-label="Send question"><ArrowUp size={19} weight="bold" /></button>
+            {!!shortcuts.length && (
+              <div className={s.starters} aria-label="Suggested questions">
+                {shortcuts.map(({ label, question }) => (
+                  <button
+                    key={label}
+                    type="button"
+                    disabled={pending}
+                    onClick={() => ask(question)}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
+            )}
+            <form
+              className={s.form}
+              onSubmit={(event) => {
+                event.preventDefault();
+                ask(question);
+              }}
+            >
+              <label htmlFor="donna-question" className={s.sr}>
+                Ask about Swapnil
+              </label>
+              <input
+                ref={field}
+                id="donna-question"
+                placeholder="Ask about Swapnil…"
+                autoComplete="off"
+                maxLength={400}
+                value={question}
+                onChange={(e) => setQuestion(e.target.value)}
+                aria-describedby="donna-note"
+              />
+              <button
+                type="submit"
+                disabled={pending || !question.trim()}
+                aria-label="Send question"
+              >
+                <ArrowUp size={19} weight="bold" />
+              </button>
             </form>
-            <p id="donna-note" className={s.note}>Portfolio and résumé only. In live AI mode, questions are sent to OpenAI. Don’t share private details.</p>
+            <p id="donna-note" className={s.note}>
+              Portfolio and résumé only. In live AI mode, questions are sent to
+              OpenAI. Don’t share private details.
+            </p>
           </div>
         </section>
       )}
-      <button ref={launcher} type="button" className={s.launcher} aria-expanded={open}
-        aria-controls={open ? "donna-panel" : undefined} onClick={() => open ? close() : setOpen(true)}>
-        <ChatCircleDots size={22} weight="fill" aria-hidden="true" />
-        <span>Ask Donna</span>
+      <button
+        ref={launcher}
+        type="button"
+        className={s.launcher}
+        aria-expanded={open}
+        aria-controls={open ? "donna-panel" : undefined}
+        onClick={() => (open ? close() : setOpen(true))}
+      >
+        <span aria-hidden="true">✦</span>
+        {open ? "Close chat" : "Search about Swapnil’s projects, resume....."}
       </button>
     </aside>
   );
