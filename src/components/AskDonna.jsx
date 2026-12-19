@@ -1,7 +1,11 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ArrowCounterClockwise, ArrowDown, ArrowUp, ChatCircleDots, X } from "@phosphor-icons/react";
+import { ArrowCounterClockwise } from "@phosphor-icons/react/dist/csr/ArrowCounterClockwise";
+import { ArrowDown } from "@phosphor-icons/react/dist/csr/ArrowDown";
+import { ArrowUp } from "@phosphor-icons/react/dist/csr/ArrowUp";
+import { ChatCircleDots } from "@phosphor-icons/react/dist/csr/ChatCircleDots";
+import { X } from "@phosphor-icons/react/dist/csr/X";
 import { portfolioAnswer, starters } from "../lib/donna.mjs";
 import s from "./AskDonna.module.css";
 

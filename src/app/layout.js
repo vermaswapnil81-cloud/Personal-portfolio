@@ -1,8 +1,6 @@
 import localFont from "next/font/local";
 import "./globals.css";
 import AskDonna from "../components/AskDonna";
-import SmoothScroll from "../components/SmoothScroll";
-import "lenis/dist/lenis.css";
 
 const satoshi = localFont({
   src: [
@@ -25,15 +23,16 @@ const satoshi = localFont({
 });
 
 export const metadata = {
-  title: "Swapnil Portfolio",
-  description: "Portfolio Website",
+  title: "Swapnil Verma — UI/UX Designer",
+  description:
+    "Selected product design, research and film work by Swapnil Verma, based in Dehradun.",
 };
 
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <body className={satoshi.className}>
-        <SmoothScroll>{children}</SmoothScroll>
+        {children}
         <AskDonna />
       </body>
     </html>
