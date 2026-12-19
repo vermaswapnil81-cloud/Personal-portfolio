@@ -221,9 +221,12 @@ function Work() {
           </a>
         ))}
       </div>
-      <p className="coming-soon">
-        <span>More projects</span> Coming Soon
-      </p>
+      <button className="coming-soon" type="button" disabled>
+        Coming Soon
+        <svg aria-hidden="true" viewBox="0 0 40 12" fill="none">
+          <path d="M0 6h39m-6-5 6 5-6 5" stroke="currentColor" strokeWidth="1.5" />
+        </svg>
+      </button>
     </section>
   );
 }

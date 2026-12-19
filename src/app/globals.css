@@ -10,6 +10,9 @@ html {
   overscroll-behavior-y: none;
   scroll-padding-top: 24px;
 }
+html.lenis {
+  scroll-behavior: auto;
+}
 body {
   background: var(--paper);
   color: #111;
@@ -1122,17 +1125,36 @@ body {
   }
 }
 .coming-soon {
-  text-align: center;
-  margin: clamp(36px, 4vw, 68px) auto 0;
-  font-weight: 700;
-  font-size: clamp(18px, 1.5vw, 26px);
-}
-.coming-soon span {
-  display: block;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 186px;
+  height: 44px;
+  margin: 48px 0 0 auto;
+  padding: 10px 16px 10px 10px;
+  font-size: 18px;
   font-weight: 500;
-  font-size: 15px;
-  margin-bottom: 5px;
-  color: #64615c;
+  line-height: 24px;
+  white-space: nowrap;
+  background: black;
+  color: white;
+  cursor: default;
+  opacity: 1;
+}
+.coming-soon svg {
+  width: 40px;
+  color: var(--blue);
+}
+@media (min-width: 1000px) {
+  .coming-soon {
+    width: calc(186 * var(--u));
+    height: calc(44 * var(--u));
+    margin-top: calc(48 * var(--u));
+    padding: calc(10 * var(--u)) calc(16 * var(--u)) calc(10 * var(--u)) calc(10 * var(--u));
+    font-size: calc(18 * var(--u));
+    line-height: calc(24 * var(--u));
+  }
+  .coming-soon svg { width: calc(40 * var(--u)); }
 }
 #featured-work {
   padding-bottom: 0;

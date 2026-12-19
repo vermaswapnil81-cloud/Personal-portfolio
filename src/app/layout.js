@@ -1,5 +1,7 @@
 import localFont from "next/font/local";
+import "lenis/dist/lenis.css";
 import "./globals.css";
+import SmoothScroll from "../components/SmoothScroll";
 
 const satoshi = localFont({
   src: [
@@ -30,7 +32,9 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
-      <body className={satoshi.className}>{children}</body>
+      <body className={satoshi.className}>
+        <SmoothScroll>{children}</SmoothScroll>
+      </body>
     </html>
   );
 }
