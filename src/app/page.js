@@ -14,8 +14,8 @@ import myself from "./Myself.jpeg";
 import portrait from "./footer-portrait.png";
 import Testimonials from "../components/StaggerTestimonials";
 
-const email = "workwithswapnil1105@gmail.com";
-const mail = `mailto:${email}`;
+const footerEmail = "swapnilv868@gmail.com";
+const gmailCompose = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(footerEmail)}`;
 const projects = [
   [
     "Zest",
@@ -67,6 +67,7 @@ function Clock() {
 }
 
 function Bookend({ end = false }) {
+  const email = end ? footerEmail : "workwithswapnil1105@gmail.com";
   const Tag = end ? "footer" : "section";
   const Heading = end ? "h2" : "h1";
   return (
@@ -95,7 +96,7 @@ function Bookend({ end = false }) {
       )}
       <div className="profile">
         <p>
-          <i />
+          <i aria-hidden="true" />
           Available for work
         </p>
         <Image
@@ -131,8 +132,11 @@ function Bookend({ end = false }) {
       {end && (
         <a
           className="ticker"
-          href={mail}
-          aria-label="Let’s work together by email"
+          href={gmailCompose}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Let’s work together — compose an email in Gmail"
+          title={`Open Gmail to email ${footerEmail}`}
         >
           <div aria-hidden="true">
             {Array.from({ length: 8 }, (_, i) => (
@@ -167,7 +171,7 @@ function Bookend({ end = false }) {
       )}
       <div className="details">
         <div>
-          <a href={mail}>{email}</a>
+          <a href={`mailto:${email}`}>{email}</a>
           <br />
           <a href="tel:+918799937225">8799937225</a>
         </div>

@@ -156,6 +156,25 @@ nav a {
   margin: 0 0.65em 0 0.15em;
   vertical-align: middle;
 }
+.profile i {
+  position: relative;
+  animation: availability-blink 2.2s ease-in-out infinite;
+}
+.profile i::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border: 1px solid #1bc800;
+  animation: availability-ring 2.2s ease-out infinite;
+}
+@keyframes availability-blink {
+  0%, 45%, 100% { opacity: 1; }
+  72% { opacity: 0.38; }
+}
+@keyframes availability-ring {
+  0% { transform: scale(1); opacity: 0.6; }
+  60%, 100% { transform: scale(1.9); opacity: 0; }
+}
 .profile img {
   width: 65%;
   aspect-ratio: 217/223;
@@ -171,6 +190,15 @@ nav a {
 }
 .socials a {
   padding: 8px;
+  transition: transform 180ms ease, color 180ms ease;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .socials a:is(:hover, :focus-visible) {
+    transform: translateY(-3px);
+  }
+  .socials a:active {
+    transform: scale(0.94);
+  }
 }
 .roles {
   grid-area: 3/1;
@@ -474,6 +502,16 @@ footer .profile img {
   padding: 0.36em 0;
   letter-spacing: -0.04em;
 }
+.ticker {
+  transition: background-color 240ms ease, color 240ms ease;
+}
+.ticker:is(:hover, :focus-visible, :active) {
+  background-color: var(--blue);
+  color: white;
+}
+.ticker:is(:hover, :focus-visible, :active) i {
+  background: white;
+}
 .ticker div {
   display: flex;
   width: max-content;
@@ -645,6 +683,9 @@ footer .profile img {
   *::after {
     transition: none !important;
     animation: none !important;
+  }
+  .profile i::after {
+    display: none;
   }
   .ticker div {
     transform: none;
