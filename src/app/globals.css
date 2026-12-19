@@ -287,67 +287,14 @@ nav a {
   overflow: hidden;
   color: white;
 }
-.art strong {
-  font-size: min(5.7vw, 108px);
-  letter-spacing: -0.065em;
-  transition: transform 0.5s;
+.art img {
+  object-fit: cover;
+  transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
-.projects a:hover strong {
-  transform: scale(1.06);
-}
-.art0 {
-  background: #ff602c;
-}
-.art1 {
-  background: #251459;
-}
-.art2 {
-  background: #004638;
-}
-.art > div {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-}
-.wave {
-  display: flex;
-  align-items: center;
-  justify-content: space-around;
-  transform: rotate(-25deg) scale(1.3);
-}
-.wave i {
-  width: 7%;
-  background: #be381f;
-  border-radius: 80px;
-}
-.steps {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-evenly;
-  transform: rotate(-19deg) scale(1.25);
-  color: #c3b9ff;
-}
-.steps b {
-  border: 1px solid #a494ec;
-  border-radius: 8px;
-  background: #483391;
-  width: 48%;
-  padding: 4%;
-  margin-left: 13%;
-}
-.steps b:nth-child(2) {
-  margin-left: 30%;
-}
-.steps b:last-child {
-  margin-left: 46%;
-}
-.pipes {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  transform: rotate(32deg) scale(1.6);
-}
-.pipes i {
-  background: linear-gradient(90deg, #003329, #127c63, #003329);
+.art img.zest {
+  object-position: top;
+  object-fit: fill;
+  height: 520% !important;
 }
 .statement {
   max-width: 25em;
@@ -451,51 +398,6 @@ dialog button {
   top: 10px;
   z-index: 1;
   background: black;
-}
-.quotes {
-  text-align: center;
-  padding: 7vw var(--pad) 10vw;
-}
-.quotes h2 {
-  display: inline-block;
-  padding: 8px 42px;
-  border-radius: 16px;
-  border: 1px solid #abaeff;
-  box-shadow: 0 6px 24px #2332ff10;
-}
-.stack {
-  display: grid;
-  align-items: center;
-  margin: 44px auto 24px;
-  max-width: 790px;
-}
-.stack figure {
-  grid-area: 1/1;
-  opacity: 0;
-  transform: translateY(-6px);
-  transition:
-    opacity 0.28s,
-    transform 0.36s;
-  pointer-events: none;
-}
-.stack figure[aria-hidden="false"] {
-  opacity: 1;
-  transform: none;
-  transition: 0.55s ease 0.26s;
-  transition-property: opacity, transform;
-  pointer-events: auto;
-}
-.stack blockquote {
-  font-size: clamp(23px, 2.2vw, 36px);
-  line-height: 1.28;
-  letter-spacing: -0.035em;
-}
-.stack .quote-author {
-  margin-top: 24px;
-  color: #605c56;
-}
-.quotes .controls {
-  justify-content: center;
 }
 footer.book {
   min-height: max(680px, 96svh);
@@ -662,9 +564,7 @@ footer .profile img {
   .art {
     aspect-ratio: 1.65;
   }
-  .art strong {
-    font-size: 13vw;
-  }
+
   dl > div {
     grid-template-columns: 30% 1fr;
     gap: 10px;
@@ -673,9 +573,7 @@ footer .profile img {
   .films button {
     flex-basis: 78%;
   }
-  .quotes {
-    padding: 60px var(--pad) 90px;
-  }
+
   footer.book {
     border-top: 1px solid var(--line);
     padding-bottom: 96px;
@@ -815,38 +713,6 @@ body {
 }
 .art {
   aspect-ratio: 690/347;
-}
-.view-projects {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  background: black;
-  color: white;
-  min-width: 186px;
-  margin: 48px 0 0 auto;
-  padding: 10px;
-}
-.view-projects:hover {
-  color: white;
-  background: #171717;
-}
-.overview {
-  width: min(540px, 92vw);
-  padding: 48px 24px 24px;
-  background: var(--paper);
-  color: black;
-}
-.overview a {
-  display: block;
-  padding: 16px 0;
-  border-bottom: 1px solid var(--line);
-}
-.overview p {
-  font-size: 16px;
-  margin-top: 6px;
-}
-.overview button {
-  color: white;
 }
 @media (max-width: 999px) {
   #home .roles,
@@ -1161,14 +1027,8 @@ body {
     text-transform: uppercase;
     line-height: calc(24 * var(--u));
   }
-  .view-projects {
-    margin-top: calc(48 * var(--u));
-    min-width: 0;
-    width: calc(186 * var(--u));
-    height: calc(44 * var(--u));
-  }
   #who-am-i {
-    padding: calc(60 * var(--u)) 3.125% 0;
+    padding: clamp(116px, 12vw, 204px) 3.125% 0;
   }
   .statement,
   .space-note {
@@ -1222,7 +1082,7 @@ body {
     font-size: calc(26 * var(--u));
   }
   #side-quest {
-    padding: calc(152 * var(--u)) 0 0 1.389%;
+    padding: clamp(126px, 13vw, 230px) 0 0 1.389%;
   }
   .row {
     height: calc(35 * var(--u));
@@ -1246,59 +1106,243 @@ body {
     height: calc(197 * var(--u));
     object-fit: cover;
   }
-  .quotes {
-    padding: calc(152 * var(--u)) 0 0;
-    min-height: calc(854 * var(--u));
+}
+
+/* Keep the final project at the same width as either card above it. */
+.projects {
+  --gutter: clamp(18px, 1.4vw, 32px);
+  column-gap: var(--gutter);
+  row-gap: clamp(52px, 5.5vw, 96px);
+}
+@media (min-width: 601px) {
+  .projects > a:last-child:nth-child(odd) {
+    grid-column: 1/-1;
+    justify-self: center;
+    width: calc((100% - var(--gutter)) / 2);
   }
-  .quotes h2 {
-    width: calc(365 * var(--u));
-    height: calc(56 * var(--u));
-    background: #f4f4f4;
-    display: inline-grid;
-    place-items: center;
-    border-radius: calc(16 * var(--u));
-    padding: 0;
-    border-color: var(--blue);
+}
+.coming-soon {
+  text-align: center;
+  margin: clamp(36px, 4vw, 68px) auto 0;
+  font-weight: 700;
+  font-size: clamp(18px, 1.5vw, 26px);
+}
+.coming-soon span {
+  display: block;
+  font-weight: 500;
+  font-size: 15px;
+  margin-bottom: 5px;
+  color: #64615c;
+}
+#featured-work {
+  padding-bottom: 0;
+}
+@media (max-width: 999px) {
+  #who-am-i,
+  #side-quest {
+    padding-top: 100px;
+    padding-bottom: 0;
   }
-  .stack {
-    width: calc(774 * var(--u));
-    max-width: none;
-    text-align: left;
-    align-items: start;
-    margin: calc(75 * var(--u)) auto calc(48 * var(--u));
+  #who-am-i blockquote {
+    margin-bottom: 100px;
   }
-  .stack blockquote {
-    font-size: calc(26 * var(--u));
-    line-height: calc(35 * var(--u));
-    letter-spacing: normal;
-    font-weight: 700;
-    color: #2b2b2b;
+  #featured-work {
+    padding-top: 88px;
   }
-  .stack blockquote::before {
-    content: "";
-    display: inline-block;
-    width: calc(24 * var(--u));
-    height: calc(24 * var(--u));
-    margin-left: calc(-28 * var(--u));
-    margin-right: calc(4 * var(--u));
-    border-radius: 50%;
-    background: #d9d9d9;
+}
+@media (min-width: 1000px) {
+  #who-am-i blockquote {
+    margin-bottom: clamp(150px, 13vw, 240px);
+  }
+}
+.projects h3 svg,
+.films button img,
+.art,
+.resume,
+nav a {
+  transition:
+    transform 0.55s cubic-bezier(0.2, 0.7, 0.2, 1),
+    color 0.25s,
+    background-color 0.25s,
+    box-shadow 0.5s;
+}
+.films button div {
+  overflow: hidden;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .projects a:is(:hover, :focus-visible) .art {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 28px -20px #251e1599;
+  }
+  .projects a:is(:hover, :focus-visible) svg {
+    transform: translate(3px, -3px);
+  }
+  .films button:hover img {
+    transform: scale(1.045);
+  }
+  .projects a:is(:hover, :focus-visible) img {
+    transform: scale(1.022);
+    transform-origin: 50% 10%;
+  }
+  .resume:hover {
+    transform: translateY(-2px);
+  }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) and (min-width: 900px) {
+    .art {
+      animation: travel linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 42%;
+    }
+    @keyframes travel {
+      from {
+        scale: 0.968;
+      }
+      to {
+        scale: 1;
+      }
+    }
   }
 }
 
-.extra-quote {
-  display: none;
+.quotes {
+  padding: clamp(108px, 13vw, 225px) var(--pad) clamp(90px, 10vw, 180px);
+  text-align: center;
 }
-@media (min-width: 1000px) {
-  .stack .extra-quote {
+.quote-intro > span {
+  display: inline-block;
+  border: 1px solid #cfc8bd;
+  border-radius: 8px;
+  font-size: 15px;
+  padding: 5px 16px;
+  background: var(--paper);
+}
+.quotes .quote-intro h2 {
+  font-size: clamp(32px, 3vw, 44px);
+  line-height: 1.12;
+  letter-spacing: -0.045em;
+  margin: 16px 0 12px;
+}
+.quote-intro p {
+  font-size: 16px;
+  color: #68625a;
+}
+.voice-window {
+  --gap: 24px;
+  max-width: 1024px;
+  margin: 40px auto 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gap);
+  height: clamp(520px, 46vw, 640px);
+  overflow: hidden;
+  mask-image: linear-gradient(
+    to bottom,
+    transparent,
+    #000 22%,
+    #000 78%,
+    transparent
+  );
+}
+.voice-column {
+  min-height: 0;
+  overflow: hidden;
+}
+.voice-group {
+  display: grid;
+  gap: var(--gap);
+  padding-bottom: var(--gap);
+}
+.voice-card {
+  padding: clamp(24px, 2.25vw, 32px);
+  border-radius: 24px;
+  border: 1px solid #e7e0d6;
+  text-align: left;
+  background: #fffefa;
+  box-shadow: 0 7px 16px -10px #3a362425;
+  font-size: 17px;
+  line-height: 1.45;
+  letter-spacing: -0.015em;
+}
+.voice-card figcaption {
+  margin-top: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.voice-avatar {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  flex: none;
+  background: #e8eaff;
+  font-weight: 700;
+  font-size: 13px;
+}
+.voice-card cite,
+.voice-card small {
+  display: block;
+  font-size: 15px;
+  font-weight: 700;
+  font-style: normal;
+  line-height: 1.36;
+}
+.voice-card small {
+  font-size: 14px;
+  color: #69655f;
+  font-weight: 500;
+}
+.motion-toggle {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 15px;
+}
+.motion-toggle span {
+  display: grid;
+  place-items: center;
+  background: #ece5da;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  font-size: 12px;
+}
+@media (max-width: 1023px) {
+  .voice-window {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 680px;
+  }
+  .voice-column:nth-child(3) {
+    display: none;
+  }
+}
+@media (max-width: 767px) {
+  .voice-window {
+    grid-template-columns: 1fr;
+    max-width: 345px;
+    height: 480px;
+    margin-top: 24px;
+  }
+  .voice-column:nth-child(2) {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .voice-window {
+    height: auto;
+    mask: none;
     display: block;
-    margin-top: calc(20 * var(--u));
   }
-  .stack .quote-author {
-    margin-top: calc(4 * var(--u));
-    line-height: 1.3;
+  .voice-column:not(:first-child),
+  .voice-group[aria-hidden="true"],
+  .motion-toggle {
+    display: none;
   }
-  .stack {
-    margin-bottom: calc(28 * var(--u));
+  .voice-group {
+    grid-template-columns: repeat(auto-fit, minmax(min(285px, 100%), 1fr));
   }
 }

@@ -19,18 +19,21 @@ const gmailCompose = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIC
 const projects = [
   [
     "Zest",
+    "zest",
     "Voice interaction · Mobile",
     "Cook hands-free with Sira, a voice assistant that guides you through a recipe while your hands are busy.",
-    "https://zest-app-5rpd.vercel.app/",
+    "https://www.behance.net/gallery/260151293/ZEST-Smart-Cooking-Assistant",
   ],
   [
     "Remmit",
+    "remmit",
     "Product design · Web",
     "A shared workspace where freelancers and clients agree on scope, approve milestones and track invoices.",
     "https://remitfreelance.figma.site/",
   ],
   [
     "Cowbell Keystone Trading",
+    "cowbell",
     "Client work · Design & development",
     "An Irish trading company’s website, connecting industrial buyers with materials, equipment and service enquiries.",
     "https://cbtrading.ie/",
@@ -188,7 +191,6 @@ function Bookend({ end = false }) {
 }
 
 function Work() {
-  const overview = useRef(null);
   return (
     <section id="featured-work" className="section">
       <h2>
@@ -199,31 +201,16 @@ function Work() {
         user-focused, and purposeful.
       </p>
       <div className="projects">
-        {projects.map(([name, type, description, url], i) => (
+        {projects.map(([name, slug, type, description, url]) => (
           <a key={name} href={url} target="_blank" rel="noreferrer">
-            <div className={"art art" + i} aria-hidden="true">
-              {i === 0 && (
-                <div className="wave">
-                  {[1, 3, 5, 2, 4, 7, 4, 2, 3, 1].map((v, j) => (
-                    <i key={j} style={{ height: v * 10 + "%" }} />
-                  ))}
-                </div>
-              )}
-              {i === 1 && (
-                <div className="steps">
-                  {["Scope", "Milestones", "Payment"].map((v) => (
-                    <b key={v}>{v} ↗</b>
-                  ))}
-                </div>
-              )}
-              {i === 2 && (
-                <div className="pipes">
-                  {Array.from({ length: 15 }, (_, j) => (
-                    <i key={j} />
-                  ))}
-                </div>
-              )}
-              <strong>{["Zest", "Remmit", "Cowbell"][i]}</strong>
+            <div className="art">
+              <Image
+                src={`/projects/${slug}.webp`}
+                alt=""
+                fill
+                unoptimized
+                className={slug}
+              />
             </div>
             <h3>
               {name}
@@ -234,30 +221,9 @@ function Work() {
           </a>
         ))}
       </div>
-      <button
-        className="view-projects"
-        onClick={() => overview.current.showModal()}
-      >
-        View Projects <span>⟶</span>
-      </button>
-      <dialog
-        className="overview"
-        ref={overview}
-        aria-label="Project summaries"
-      >
-        <button
-          aria-label="Close overview"
-          onClick={() => overview.current.close()}
-        >
-          <X size={20} />
-        </button>
-        {projects.map(([name, , description, url]) => (
-          <a key={name} href={url} target="_blank" rel="noreferrer">
-            <strong>{name} ↗</strong>
-            <p>{description}</p>
-          </a>
-        ))}
-      </dialog>
+      <p className="coming-soon">
+        <span>More projects</span> Coming Soon
+      </p>
     </section>
   );
 }
@@ -337,7 +303,51 @@ function SideQuest() {
   );
 }
 
+function useSectionReveals() {
+  useEffect(() => {
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const targets = document.querySelectorAll(
+      ".section h2, .projects a, .statement, .space-note, #who-am-i blockquote, dl > div, .films, .quote-intro, footer .profile",
+    );
+    const active = new Set();
+    const observer = new IntersectionObserver((entries) => {
+      for (const { target, isIntersecting } of entries) {
+        if (!isIntersecting) continue;
+        observer.unobserve(target);
+        if (motion.matches || target.matches(":focus-within")) continue;
+        const animation = target.animate(
+          [
+            { opacity: 0, transform: "translateY(24px)" },
+            { opacity: 1, transform: "none" },
+          ],
+          { duration: 720, easing: "cubic-bezier(.2,.7,.2,1)" },
+        );
+        active.add(animation);
+        animation.onfinish = () => active.delete(animation);
+      }
+    });
+    function reset() {
+      observer.disconnect();
+      active.forEach((a) => a.cancel());
+      active.clear();
+      if (!motion.matches)
+        targets.forEach((el) => {
+          if (el.getBoundingClientRect().top >= window.innerHeight)
+            observer.observe(el);
+        });
+    }
+    reset();
+    motion.addEventListener("change", reset);
+    return () => {
+      motion.removeEventListener("change", reset);
+      observer.disconnect();
+      active.forEach((a) => a.cancel());
+    };
+  }, []);
+}
+
 export default function Home() {
+  useSectionReveals();
   return (
     <>
       <header>
