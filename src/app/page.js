@@ -5,7 +5,7 @@ import Image from "next/image";
 import { InstagramLogo } from "@phosphor-icons/react/dist/csr/InstagramLogo";
 import { LinkedinLogo } from "@phosphor-icons/react/dist/csr/LinkedinLogo";
 import { WhatsappLogo } from "@phosphor-icons/react/dist/csr/WhatsappLogo";
-import { EnvelopeSimple } from "@phosphor-icons/react/dist/csr/EnvelopeSimple";
+import { BehanceLogo } from "@phosphor-icons/react/dist/csr/BehanceLogo";
 import { ArrowUpRight } from "@phosphor-icons/react/dist/csr/ArrowUpRight";
 import { ArrowDown } from "@phosphor-icons/react/dist/csr/ArrowDown";
 import { Play } from "@phosphor-icons/react/dist/csr/Play";
@@ -14,7 +14,8 @@ import myself from "./Myself.jpeg";
 import portrait from "./footer-portrait.png";
 import Testimonials from "../components/StaggerTestimonials";
 
-const mail = "mailto:swapnilv868@gmail.com";
+const email = "workwithswapnil1105@gmail.com";
+const mail = `mailto:${email}`;
 const projects = [
   [
     "Zest",
@@ -43,10 +44,10 @@ const films = [
   "Holi",
 ];
 const socials = [
-  ["Email", mail, EnvelopeSimple],
+  ["Behance", "https://www.behance.net/swapnil1105", BehanceLogo],
   ["LinkedIn", "https://www.linkedin.com/in/swapnil-verma11/", LinkedinLogo],
-  ["Instagram", "https://www.instagram.com/swapnilmaybe/", InstagramLogo],
-  ["WhatsApp", "https://wa.me/918799937225", WhatsappLogo],
+  ["Instagram", "https://www.instagram.com/swapnilmaybe?cnvx=eXA0MzZ2azU2dGl0", InstagramLogo],
+  ["WhatsApp", "https://wa.me/918799937225?s=t", WhatsappLogo],
 ];
 
 function Clock() {
@@ -115,8 +116,15 @@ function Bookend({ end = false }) {
       </div>
       <div className="socials">
         {socials.map(([name, url, Icon]) => (
-          <a key={name} aria-label={name} href={url}>
-            <Icon size={25} weight="light" />
+          <a
+            key={name}
+            aria-label={name}
+            title={name}
+            href={url}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <Icon size={25} weight="light" aria-hidden="true" />
           </a>
         ))}
       </div>
@@ -159,7 +167,7 @@ function Bookend({ end = false }) {
       )}
       <div className="details">
         <div>
-          <a href={mail}>swapnilv868@gmail.com</a>
+          <a href={mail}>{email}</a>
           <br />
           <a href="tel:+918799937225">8799937225</a>
         </div>
